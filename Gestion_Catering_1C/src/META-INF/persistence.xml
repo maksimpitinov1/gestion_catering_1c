@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="2.1"
+	xmlns="http://xmlns.jcp.org/xml/ns/persistence" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/persistence http://xmlns.jcp.org/xml/ns/persistence/persistence_2_1.xsd">
+	<persistence-unit name="Catering">
+		<!-- Hibernate provider. -->
+		<provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+		<!-- Clases persistentes -->
+		<class>es.ubu.lsi.model.catering.BonoCliente</class>
+		<class>es.ubu.lsi.model.catering.Cliente</class>
+		<class>es.ubu.lsi.model.catering.Menu</class>
+		<class>es.ubu.lsi.model.catering.Compra</class>
+		<class>es.ubu.lsi.model.catering.CompraPK</class>
+		<class>es.ubu.lsi.model.catering.DireccionPostal</class>
+
+		<properties>
+			<property name="hibernate.dialect" value="org.hibernate.dialect.Oracle10gDialect" />
+			<property name="hibernate.connection.driver_class" value="oracle.jdbc.driver.OracleDriver" />
+			<property name="hibernate.connection.url" value="jdbc:oracle:thin:@localhost:1521:XE" />
+			<property name="hibernate.default_schema" value="HR" />
+			<property name="hibernate.connection.username" value="HR" />
+			<property name="hibernate.connection.password" value="hr" />
+			<property name="hibernate.connection.autocommit" value="false" />
+			<property name="hibernate.show_sql" value="true" />
+			<property name="hibernate.format_sql" value="false" />
+			<property name="hibernate.generate_statistics" value="false" />
+			<property name="hibernate.use_sql_comments" value="false" />
+
+			<!-- Pool interno de Hibernate (no apto para producción) -->
+			<property name="hibernate.connection.pool_size" value="5" />
+		</properties>
+	</persistence-unit>
+</persistence>
